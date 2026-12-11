@@ -135,7 +135,7 @@ class AIVRTransferLegB(object):
     def agent_code_handshake(self):
         """Gets the agent_code_handshake of this AIVRTransferLegB.  # noqa: E501
 
-        If true then the called party (Agent) must enter the correct DTMF code (3-digit sequence, no # needed) to accept the transfer.   # noqa: E501
+        If true then the called party (Agent) must enter the correct DTMF code to accept the transfer.</br> The code is checked as soon as the number of digits set by `agentCodeLen` of the Account (3 or 4) has been entered; no `#` is needed. Pressing `#` earlier submits the digits entered so far, which lets the Agent end a mistyped entry and start again.   # noqa: E501
 
         :return: The agent_code_handshake of this AIVRTransferLegB.  # noqa: E501
         :rtype: bool
@@ -146,7 +146,7 @@ class AIVRTransferLegB(object):
     def agent_code_handshake(self, agent_code_handshake):
         """Sets the agent_code_handshake of this AIVRTransferLegB.
 
-        If true then the called party (Agent) must enter the correct DTMF code (3-digit sequence, no # needed) to accept the transfer.   # noqa: E501
+        If true then the called party (Agent) must enter the correct DTMF code to accept the transfer.</br> The code is checked as soon as the number of digits set by `agentCodeLen` of the Account (3 or 4) has been entered; no `#` is needed. Pressing `#` earlier submits the digits entered so far, which lets the Agent end a mistyped entry and start again.   # noqa: E501
 
         :param agent_code_handshake: The agent_code_handshake of this AIVRTransferLegB.  # noqa: E501
         :type: bool
