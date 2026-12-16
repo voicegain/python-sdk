@@ -34,24 +34,34 @@ class AsrSettingsTranscriptionAsyncAllOf(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'start_input_timers': 'bool'
+        'start_input_timers': 'bool',
+        'voice_focus': 'str',
+        'voice_focus_threshold': 'float'
     }
 
     attribute_map = {
-        'start_input_timers': 'startInputTimers'
+        'start_input_timers': 'startInputTimers',
+        'voice_focus': 'voiceFocus',
+        'voice_focus_threshold': 'voiceFocusThreshold'
     }
 
-    def __init__(self, start_input_timers=False, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, start_input_timers=False, voice_focus=None, voice_focus_threshold=None, local_vars_configuration=None):  # noqa: E501
         """AsrSettingsTranscriptionAsyncAllOf - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._start_input_timers = None
+        self._voice_focus = None
+        self._voice_focus_threshold = None
         self.discriminator = None
 
         if start_input_timers is not None:
             self.start_input_timers = start_input_timers
+        if voice_focus is not None:
+            self.voice_focus = voice_focus
+        if voice_focus_threshold is not None:
+            self.voice_focus_threshold = voice_focus_threshold
 
     @property
     def start_input_timers(self):
@@ -75,6 +85,64 @@ class AsrSettingsTranscriptionAsyncAllOf(object):
         """
 
         self._start_input_timers = start_input_timers
+
+    @property
+    def voice_focus(self):
+        """Gets the voice_focus of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+
+        (Optional) Voice Focus is server-side noise suppression that is applied to the audio before recognition. </br> **Used only with AssemblyAI models** (e.g. `assemblyai-universal`) in real-time (streaming) sessions. All other models ignore this setting, without an error. - **near-field** - keeps the main nearby voice and suppresses everything else.   It is **not suitable for two-party or mixed-channel audio, where it removes the second speaker**. - **far-field** - less aggressive than near-field. - **off** - noise suppression is turned off.  If absent (or null), the server default applies.   # noqa: E501
+
+        :return: The voice_focus of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+        :rtype: str
+        """
+        return self._voice_focus
+
+    @voice_focus.setter
+    def voice_focus(self, voice_focus):
+        """Sets the voice_focus of this AsrSettingsTranscriptionAsyncAllOf.
+
+        (Optional) Voice Focus is server-side noise suppression that is applied to the audio before recognition. </br> **Used only with AssemblyAI models** (e.g. `assemblyai-universal`) in real-time (streaming) sessions. All other models ignore this setting, without an error. - **near-field** - keeps the main nearby voice and suppresses everything else.   It is **not suitable for two-party or mixed-channel audio, where it removes the second speaker**. - **far-field** - less aggressive than near-field. - **off** - noise suppression is turned off.  If absent (or null), the server default applies.   # noqa: E501
+
+        :param voice_focus: The voice_focus of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["off", "near-field", "far-field"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and voice_focus not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `voice_focus` ({0}), must be one of {1}"  # noqa: E501
+                .format(voice_focus, allowed_values)
+            )
+
+        self._voice_focus = voice_focus
+
+    @property
+    def voice_focus_threshold(self):
+        """Gets the voice_focus_threshold of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+
+        (Optional) Strength of Voice Focus, between 0.0 and 1.0. A higher value suppresses more. </br> Used only with AssemblyAI models, and only when Voice Focus is on (`near-field` or `far-field`). </br> If absent (or null), the server default applies.   # noqa: E501
+
+        :return: The voice_focus_threshold of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+        :rtype: float
+        """
+        return self._voice_focus_threshold
+
+    @voice_focus_threshold.setter
+    def voice_focus_threshold(self, voice_focus_threshold):
+        """Sets the voice_focus_threshold of this AsrSettingsTranscriptionAsyncAllOf.
+
+        (Optional) Strength of Voice Focus, between 0.0 and 1.0. A higher value suppresses more. </br> Used only with AssemblyAI models, and only when Voice Focus is on (`near-field` or `far-field`). </br> If absent (or null), the server default applies.   # noqa: E501
+
+        :param voice_focus_threshold: The voice_focus_threshold of this AsrSettingsTranscriptionAsyncAllOf.  # noqa: E501
+        :type: float
+        """
+        if (self.local_vars_configuration.client_side_validation and
+                voice_focus_threshold is not None and voice_focus_threshold > 1.0):  # noqa: E501
+            raise ValueError("Invalid value for `voice_focus_threshold`, must be a value less than or equal to `1.0`")  # noqa: E501
+        if (self.local_vars_configuration.client_side_validation and
+                voice_focus_threshold is not None and voice_focus_threshold < 0.0):  # noqa: E501
+            raise ValueError("Invalid value for `voice_focus_threshold`, must be a value greater than or equal to `0.0`")  # noqa: E501
+
+        self._voice_focus_threshold = voice_focus_threshold
 
     def to_dict(self):
         """Returns the model properties as a dict"""
